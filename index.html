@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Hallmark · macrostructure: Letter+modules · tone: light "private-bank" austere editorial · anchor hue: gold(72) on cream
-     pre-emit critique: P5 H5 E5 S5 R5 V5 · DEMO ONLY — not wired to live site
+     pre-emit critique: P5 H5 E5 S5 R5 V5 · LIVE homepage (vertexglobaladvisory.co); Meta Pixel + Calendly Schedule/redirect listener wired
      v5 = light-palette redesign of the v4 "UK Exit, done properly" page, copy consistent with the 7-Day Exit Plan ad
      Key moves vs v4: light cream background + deep-navy ink + thin gold accents + serif (trust/readability, per competitor scan)
      · new "You've started to wonder" recognition section (felt reasons + position-first differentiator)
@@ -9,6 +9,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="facebook-domain-verification" content="3tdnr9cpetdmd627bes9adia1ytmo1" />
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '4098876717083982');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=4098876717083982&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
 <title>Vertex Global Advisory — The UK Exit, Done Properly</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -346,12 +360,40 @@
     <p class="eyebrow">Book your private conversation</p>
     <h2>One conversation. 20 minutes. In confidence.</h2>
     <p class="lead">No pitch, no pressure. You leave knowing where you stand, and whether a plan is worth building.</p>
-    <div class="calendly-inline-widget" data-url="https://calendly.com/contact-vertexglobaladvisory/private-fit-call?hide_gdpr_banner=1&primary_color=b8860b&text_color=1a1a1a" style="min-width:320px;height:1150px;"></div>
+    <div id="calendlyEmbed" class="calendly-inline-widget" data-url="https://calendly.com/contact-vertexglobaladvisory/private-fit-call?hide_gdpr_banner=1&primary_color=b8860b&text_color=1a1a1a" style="min-width:320px;height:1150px;"></div>
     <p class="privacy-note">Private and confidential. We respect your privacy: no spam, and we will never share or sell your details. We only use them to arrange and prepare for your conversation. See our <a href="privacy.html">Privacy Policy</a>.</p>
   </section>
 </main>
 
 <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+<script>
+  // Calendly inline embed: auto-resize to each step (no inner scrollbar, keeps the verify/confirmation
+  // step in view), fire the Meta Pixel "Schedule" conversion on booking, then send the visitor to our
+  // own thank-you page (handled here, not via Calendly's redirect, so there's no interstitial).
+  window.addEventListener('message', function(e){
+    if(typeof e.data !== 'object' || !e.data || !e.data.event) return;
+    if((e.origin||'').indexOf('calendly.com') === -1) return;
+    var box = document.getElementById('calendlyEmbed');
+    function bringIntoView(){
+      if(!box) return;
+      var top = box.getBoundingClientRect().top + window.pageYOffset - 90;
+      if(window.pageYOffset > top + 4){ window.scrollTo({ top: top, behavior: 'smooth' }); }
+    }
+    if(e.data.event === 'calendly.page_height' && e.data.payload && e.data.payload.height){
+      var h = parseInt(e.data.payload.height, 10);
+      if(box && h > 300){
+        var prev = parseInt(box.style.height, 10) || 0;
+        box.style.height = h + 'px';
+        if(h < prev - 100){ setTimeout(bringIntoView, 60); }
+      }
+    }
+    if(e.data.event === 'calendly.date_and_time_selected'){ setTimeout(bringIntoView, 80); }
+    if(e.data.event === 'calendly.event_scheduled'){
+      if(window.fbq){ fbq('track','Schedule'); }
+      setTimeout(function(){ window.location.href = '/thank-you/'; }, 600);
+    }
+  });
+</script>
 
 <footer>
   <div class="wrap">

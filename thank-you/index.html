@@ -1,23 +1,21 @@
 <!doctype html>
 <!--
-  Vertex Global Advisory — Fit Call booked · thank-you / confirmation page.
-  Purpose: Calendly redirects here after a booking. This page (1) fires the Meta Pixel conversion,
-  and (2) shows the booked name + date/time read from Calendly's redirect query params.
-  SET-UP TODO:
-    1. Replace 4098876717083982 (two places) with your real Meta Pixel ID from Events Manager.
-    2. In Calendly → your Fit Call event type → Confirmation Page → "Redirect to an external site" →
-       paste this page's URL, and turn ON "Pass event details to your redirected page".
-       (Redirect requires a paid Calendly plan — Standard or above.)
+  Vertex Global Advisory — conversation booked · thank-you / confirmation page.
+  Light "private-bank" design, matched to the homepage. Calendly sends the visitor here after a
+  booking (via the homepage's event_scheduled listener). This page fires the Meta Pixel PageView
+  only; the "Schedule" conversion fires on the homepage listener (so it is NOT fired here, to avoid
+  double-counting). If Calendly's native redirect with "pass event details" is ever used, the
+  script below personalises the headline + shows the booked date/time from the query params.
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>You're booked — Vertex Global Advisory</title>
 <meta name="robots" content="noindex,nofollow">
+<title>You're booked — Vertex Global Advisory</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
 <!-- Meta Pixel Code -->
 <script>
@@ -26,9 +24,9 @@ n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
 n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
 document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '4098876717083982');          /* ← replace with your Pixel ID */
+fbq('init', '4098876717083982');
 fbq('track', 'PageView');
-/* The "Schedule" conversion fires on the landing page via Calendly's event_scheduled
+/* The "Schedule" conversion fires on the homepage via Calendly's event_scheduled
    listener, so it is intentionally NOT fired here (prevents double-counting). */
 </script>
 <noscript><img height="1" width="1" style="display:none"
@@ -36,78 +34,109 @@ fbq('track', 'PageView');
 <!-- End Meta Pixel Code -->
 
 <style>
-:root{
-  --navy:#080B13; --navy-2:#0B0F1A; --panel:#10151F; --line:#212A3C; --line-soft:#171E2C; --line-gold:rgba(198,162,76,.34);
-  --gold:#C6A24C; --gold-2:#E6D29A; --ivory:#F2EEE4; --text:#CBD0D9; --muted:#8B93A2; --muted-2:#5A6273;
-  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
-  --ease-out:cubic-bezier(.22,.61,.36,1);
-}
-*{box-sizing:border-box;} html,body{overflow-x:clip;}
-body{margin:0;min-height:100vh;background:var(--navy);color:var(--text);font-family:var(--sans);
-  font-size:17.5px;line-height:1.72;-webkit-font-smoothing:antialiased;
-  display:flex;flex-direction:column;
-  background-image:radial-gradient(1000px 560px at 82% -8%,rgba(198,162,76,.11),transparent 60%),
-    radial-gradient(700px 560px at 6% 116%,rgba(198,162,76,.05),transparent 62%);background-attachment:fixed;}
-h1,h2{font-family:var(--serif);font-weight:500;color:var(--ivory);margin:0;line-height:1.08;overflow-wrap:anywhere;}
-h1{font-size:clamp(2.4rem,5.4vw,4rem);} p{margin:0 0 1em;}
-a{color:var(--gold);text-decoration:none;} a:hover{color:var(--gold-2);}
-.wrap{max-width:720px;margin:0 auto;padding:0 28px;}
-.topbar{border-bottom:1px solid var(--line-soft);}
-.topbar .wrap{display:flex;align-items:center;height:72px;}
-.brand{font-family:var(--serif);font-size:1.42rem;color:var(--ivory);letter-spacing:.14em;}
-.brand .dot{color:var(--gold);}
-.brand small{display:block;font-family:var(--sans);font-size:.54rem;letter-spacing:.4em;text-transform:uppercase;color:var(--muted-2);margin-top:-1px;}
-.main{flex:1;display:flex;align-items:center;padding:clamp(56px,10vw,110px) 0;}
-.eyebrow{font-family:var(--sans);font-size:.72rem;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin:0 0 22px;display:flex;align-items:center;gap:12px;}
-.check{width:22px;height:22px;border-radius:50%;border:1px solid var(--gold);display:inline-flex;align-items:center;justify-content:center;color:var(--gold);font-size:.7rem;}
-.lead{font-size:1.15rem;color:var(--muted);max-width:56ch;margin-top:8px;}
-.slot{margin:34px 0;padding:26px 30px;border:1px solid var(--line-gold);border-radius:2px;
-  background:linear-gradient(158deg,#15192a,#0f1320);position:relative;}
-.slot:before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--gold);}
-.slot .tag{font-family:var(--sans);font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:0 0 8px;}
-.slot .when{font-family:var(--serif);font-size:clamp(1.4rem,3vw,2rem);color:#fff;line-height:1.2;}
-.slot .len{color:var(--muted);font-size:.92rem;margin-top:6px;}
-.next{list-style:none;padding:0;margin:34px 0 0;border-top:1px solid var(--line-soft);}
-.next li{display:grid;grid-template-columns:auto 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line-soft);align-items:start;}
-.next .n{font-family:var(--serif);color:var(--gold);font-size:1.3rem;line-height:1.2;}
-.next h3{font-family:var(--sans);font-size:1rem;font-weight:600;color:var(--ivory);margin:0 0 3px;}
-.next p{margin:0;color:var(--muted);font-size:.96rem;}
-.foot{color:var(--muted-2);font-size:.82rem;margin-top:34px;}
-footer{border-top:1px solid var(--line-soft);padding:28px 0;}
-.fineprint{color:var(--muted-2);font-size:.76rem;line-height:1.65;margin:0;}
+  :root{
+    --color-paper: oklch(96.5% 0.009 85);
+    --color-paper-2: oklch(99% 0.005 85);
+    --color-ink: oklch(30% 0.035 258);
+    --color-ink-strong: oklch(26% 0.04 258);
+    --color-muted: oklch(46% 0.026 255);
+    --color-accent: oklch(55% 0.11 72);
+    --color-accent-deep: oklch(29% 0.042 258);
+    --color-line: oklch(30% 0.03 258 / 0.16);
+    --color-line-2: oklch(30% 0.03 258 / 0.09);
+    --font-display: "Playfair Display", Georgia, serif;
+    --font-body: "Inter", system-ui, -apple-system, sans-serif;
+    --space-sm: 0.875rem;
+    --space-md: 1.5rem;
+    --space-lg: 2.5rem;
+    --space-xl: 4rem;
+    --radius: 2px;
+  }
+  *,*::before,*::after{ box-sizing:border-box; }
+  html,body{ overflow-x:clip; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{ margin:0; min-height:100vh; display:flex; flex-direction:column; background:var(--color-paper); color:var(--color-ink); font-family:var(--font-body); font-size:1.02rem; line-height:1.65; -webkit-font-smoothing:antialiased; }
+  .wrap{ width:100%; max-width:46rem; margin-inline:auto; padding-inline:clamp(1.25rem,5vw,2.5rem); }
+  a{ color:var(--color-accent); }
+
+  header.bar{ border-bottom:1px solid var(--color-line-2); background:var(--color-paper); }
+  .bar-inner{ display:flex; align-items:center; justify-content:space-between; gap:var(--space-md); padding-block:var(--space-sm); }
+  .brand{ display:flex; flex-direction:column; gap:2px; line-height:1; }
+  .wordmark{ font-weight:600; font-size:0.74rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--color-ink-strong); }
+  .subwordmark{ font-family:var(--font-display); font-style:italic; font-size:0.78rem; color:var(--color-accent); }
+  .bar a.mini{ font-size:0.74rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--color-accent); text-decoration:none; white-space:nowrap; border-bottom:1px solid transparent; padding-bottom:2px; transition:border-color .2s; }
+  .bar a.mini:hover{ border-color:var(--color-accent); }
+
+  main{ flex:1; display:flex; align-items:center; padding-block:clamp(2.5rem,8vw,5rem); }
+  .eyebrow{ display:flex; align-items:center; gap:0.7rem; font-size:0.76rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--color-accent); font-weight:600; margin:0 0 var(--space-md); }
+  .check{ width:1.4rem; height:1.4rem; border-radius:50%; border:1px solid var(--color-accent); display:inline-flex; align-items:center; justify-content:center; color:var(--color-accent); font-size:0.75rem; }
+  h1{ font-family:var(--font-display); font-weight:600; font-size:clamp(2rem, 1.5rem + 2.4vw, 3rem); line-height:1.08; margin:0; color:var(--color-ink-strong); letter-spacing:-0.01em; }
+  .lead{ font-size:1.12rem; color:var(--color-muted); max-width:46ch; margin:var(--space-md) 0 0; }
+
+  .slot{ margin:var(--space-lg) 0 0; padding:var(--space-md) var(--space-lg); background:var(--color-paper-2); border:1px solid var(--color-line-2); border-left:2px solid var(--color-accent); border-radius:var(--radius); }
+  .slot .tag{ font-size:0.66rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--color-accent); margin:0 0 0.4rem; }
+  .slot .when{ font-family:var(--font-display); font-size:clamp(1.3rem,3vw,1.9rem); color:var(--color-ink-strong); line-height:1.2; }
+  .slot .len{ color:var(--color-muted); font-size:0.92rem; margin:0.4rem 0 0; }
+
+  .next{ list-style:none; padding:0; margin:var(--space-lg) 0 0; border-top:1px solid var(--color-line-2); }
+  .next li{ display:grid; grid-template-columns:auto 1fr; gap:1rem; padding:1.1rem 0; border-bottom:1px solid var(--color-line-2); align-items:start; }
+  .next .n{ font-family:var(--font-display); color:var(--color-accent); font-size:1.3rem; line-height:1.2; }
+  .next h3{ font-size:1rem; font-weight:600; color:var(--color-ink-strong); margin:0 0 0.2rem; }
+  .next p{ margin:0; color:var(--color-muted); font-size:0.96rem; }
+  .foot{ color:var(--color-muted); font-size:0.9rem; margin:var(--space-lg) 0 0; }
+
+  footer{ border-top:1px solid var(--color-line-2); padding-block:var(--space-lg); }
+  footer .f-mark{ font-size:0.72rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--color-muted); }
+  footer .tag{ font-family:var(--font-display); font-style:italic; color:var(--color-accent); margin-top:0.4rem; font-size:1rem; }
+  footer .disclaimer{ margin-top:var(--space-md); font-size:0.76rem; line-height:1.5; color:var(--color-muted); max-width:42rem; }
+  footer .f-links{ margin-top:var(--space-md); font-size:0.8rem; letter-spacing:0.03em; color:var(--color-muted); }
+  footer .f-links a{ color:var(--color-accent); text-decoration:none; }
+  footer .f-links a:hover{ text-decoration:underline; }
 </style>
 </head>
 <body>
 
-<div class="topbar"><div class="wrap"><div class="brand">VERTEX<span class="dot">.</span><small>Global Advisory</small></div></div></div>
+<header class="bar">
+  <div class="wrap bar-inner">
+    <span class="brand">
+      <span class="wordmark">Vertex Global Advisory</span>
+      <span class="subwordmark">The UK Exit, done properly</span>
+    </span>
+    <a class="mini" href="/">Return to home</a>
+  </div>
+</header>
 
-<div class="main">
+<main>
   <div class="wrap">
-    <p class="eyebrow"><span class="check">&#10003;</span> Your Fit Call is booked</p>
-    <h1 id="headline">Thank you — you're booked in.</h1>
+    <p class="eyebrow"><span class="check">&#10003;</span> Your conversation is booked</p>
+    <h1 id="headline">Thank you &mdash; you're booked in.</h1>
     <p class="lead" id="lead">We're looking forward to speaking with you. A calendar invitation and confirmation are on their way to your inbox.</p>
 
     <div class="slot" id="slot" hidden>
-      <p class="tag">Your Fit Call</p>
-      <div class="when" id="when">—</div>
-      <p class="len">20 minutes · by phone or video · details in your calendar invite</p>
+      <p class="tag">Your private conversation</p>
+      <div class="when" id="when">&mdash;</div>
+      <p class="len">20 minutes &middot; in confidence &middot; details in your calendar invite</p>
     </div>
 
     <ul class="next">
-      <li><span class="n">1</span><div><h3>Check your inbox</h3><p>Your confirmation and calendar invite are on the way — add it to your calendar so it's locked in.</p></div></li>
-      <li><span class="n">2</span><div><h3>Bring your real situation</h3><p>This is a working conversation, not a sales pitch. Come as you are — the more candid, the more useful.</p></div></li>
-      <li><span class="n">3</span><div><h3>Think about your "why now"</h3><p>What's prompting this — tax, an upcoming sale, options for family, timing? It helps us make the 20 minutes count.</p></div></li>
+      <li><span class="n">1</span><div><h3>Check your inbox</h3><p>Your confirmation and calendar invite are on the way. Add it to your calendar so it's locked in.</p></div></li>
+      <li><span class="n">2</span><div><h3>Bring your real situation</h3><p>This is a working conversation, not a sales pitch. Come as you are; the more candid, the more useful.</p></div></li>
+      <li><span class="n">3</span><div><h3>Think about your "why now"</h3><p>What's prompting this: tax, an upcoming sale, options for family, timing? It helps us make the 20 minutes count.</p></div></li>
     </ul>
 
     <p class="foot">Need to reschedule? Use the link in your confirmation email. Any questions in the meantime:
       <a href="mailto:contact@vertexglobaladvisory.co">contact@vertexglobaladvisory.co</a>.</p>
   </div>
-</div>
+</main>
 
-<footer><div class="wrap">
-  <p class="fineprint">Vertex Global Advisory provides strategic advisory and coordination only. Nothing here is legal, tax,
-    immigration or financial advice, and no specific outcome is promised. © Vertex Global Advisory.</p>
-</div></footer>
+<footer>
+  <div class="wrap">
+    <div class="f-mark">Vertex Global Advisory</div>
+    <div class="tag">The UK exit, done properly.</div>
+    <p class="disclaimer">Vertex Global Advisory provides strategic guidance and coordination. It is not regulated tax, legal or immigration advice, and nothing here is a recommendation, a quote, or a prediction of any outcome. Any planning is lawful and transparent, and depends on individual circumstances.</p>
+    <p class="f-links"><a href="/">Home</a> &middot; <a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
 
 <script>
   (function(){
@@ -117,7 +146,7 @@ footer{border-top:1px solid var(--line-soft);padding:28px 0;}
     var start = qs.get('event_start_time') || qs.get('start') || '';
     if(name){
       var first = name.trim().split(/\s+/)[0];
-      document.getElementById('headline').textContent = 'Thank you, ' + first + " — you're booked in.";
+      document.getElementById('headline').textContent = 'Thank you, ' + first + ", you're booked in.";
     }
     if(start){
       var d = new Date(start);
@@ -127,7 +156,7 @@ footer{border-top:1px solid var(--line-soft);padding:28px 0;}
         document.getElementById('when').textContent = day + ' at ' + time;
         document.getElementById('slot').hidden = false;
         document.getElementById('lead').textContent =
-          'We’re looking forward to speaking with you. Your Fit Call is confirmed for the time below, and a calendar invite is on its way to your inbox.';
+          'We are looking forward to speaking with you. Your conversation is confirmed for the time below, and a calendar invite is on its way to your inbox.';
       }
     }
   })();
