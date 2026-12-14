@@ -113,7 +113,7 @@ fbq('track', 'PageView');
   .hero .obj{ font-size:clamp(1.05rem, 1rem + 0.3vw, 1.2rem); color:var(--color-ink); font-weight:500; margin:0 0 var(--space-lg); max-width:38rem; }
   .hero-covers{ list-style:none; margin:0 0 var(--space-lg); padding:0; max-width:38rem; display:grid; gap:0.65rem; }
   .hero-covers li{ position:relative; padding-left:1.5rem; font-size:1rem; line-height:1.45; color:var(--color-ink); }
-  .hero-covers li::before{ content:""; position:absolute; left:0; top:0.55rem; width:7px; height:7px; transform:rotate(45deg); background:var(--color-accent); }
+  .hero-covers li::before{ content:""; position:absolute; left:0; top:0.5rem; width:9px; height:9px; transform:rotate(45deg); background:var(--color-accent); }
   .hero-covers li b{ color:var(--color-ink-strong); font-weight:600; }
 
   /* ---- cta button (navy on cream = premium, high contrast) ---- */
@@ -176,7 +176,9 @@ fbq('track', 'PageView');
   .faq summary::-webkit-details-marker{ display:none; }
   .faq summary .pm{ color:var(--color-accent); font-family:var(--font-display); font-size:1.3rem; line-height:1; flex:0 0 auto; transition:transform .2s var(--ease-out); }
   .faq details[open] summary .pm{ transform:rotate(45deg); }
-  .faq .a{ margin:0; padding:0 0 var(--space-md); color:var(--color-muted); max-width:var(--measure); }
+  .faq .a{ margin:0; padding:0 0 var(--space-md) 1.6rem; color:var(--color-muted); max-width:var(--measure); }
+  .faq summary .q{ flex:1 1 auto; display:flex; align-items:center; gap:0.85rem; }
+  .faq summary .q::before{ content:""; flex:0 0 auto; width:9px; height:9px; transform:rotate(45deg); background:var(--color-accent); }
 
   /* ---- pull quote ---- */
   .pull{ text-align:center; }
@@ -335,19 +337,43 @@ fbq('track', 'PageView');
     <h2>The honest answers</h2>
     <div class="faq">
       <details>
-        <summary>I haven&rsquo;t actually decided anything. <span class="pm">+</span></summary>
+        <summary><span class="q">I haven&rsquo;t actually decided anything.</span> <span class="pm">+</span></summary>
         <p class="a">Good. It&rsquo;s built for that stage. A clear view before a decision is worth more than one after it.</p>
       </details>
       <details>
-        <summary>Will I be sold a country or a passport? <span class="pm">+</span></summary>
-        <p class="a">No. We don&rsquo;t sell them, so there&rsquo;s nothing to push. The plan might even say stay, better positioned than before.</p>
+        <summary><span class="q">Am I overreacting to all this?</span> <span class="pm">+</span></summary>
+        <p class="a">Maybe, and that&rsquo;s worth knowing too. A clear read tells you whether the worry holds up in your own numbers, or whether you can set it down.</p>
       </details>
       <details>
-        <summary>Isn&rsquo;t it too early, with no move on the horizon? <span class="pm">+</span></summary>
+        <summary><span class="q">Isn&rsquo;t it too early, with no move on the horizon?</span> <span class="pm">+</span></summary>
         <p class="a">Early is the advantage. The options worth having need lead time, and some close quietly as the rules change. Looking now commits you to nothing.</p>
       </details>
       <details>
-        <summary>Is this tax advice? <span class="pm">+</span></summary>
+        <summary><span class="q">Doesn&rsquo;t leaving feel like giving up on the UK?</span> <span class="pm">+</span></summary>
+        <p class="a">For most people it isn&rsquo;t leaving for good. Often it&rsquo;s a second base, or a change in how things are arranged, with a foot kept here. And sometimes the plan says stay, better positioned than before.</p>
+      </details>
+      <details>
+        <summary><span class="q">Is this only for the seriously wealthy?</span> <span class="pm">+</span></summary>
+        <p class="a">It&rsquo;s for established business owners for whom the decision is worth getting right. It isn&rsquo;t about a minimum number. It&rsquo;s whether what&rsquo;s at stake justifies a clear plan.</p>
+      </details>
+      <details>
+        <summary><span class="q">Will I be sold a country or a passport?</span> <span class="pm">+</span></summary>
+        <p class="a">No. We don&rsquo;t sell them, so there&rsquo;s nothing to push. The plan might even say stay, better positioned than before.</p>
+      </details>
+      <details>
+        <summary><span class="q">What does it cost?</span> <span class="pm">+</span></summary>
+        <p class="a">The conversation is complimentary. The plan is a paid piece of work, scoped and priced before we start, so you know exactly what you&rsquo;re committing to before you commit.</p>
+      </details>
+      <details>
+        <summary><span class="q">Isn&rsquo;t moving a huge upheaval for my family and business?</span> <span class="pm">+</span></summary>
+        <p class="a">It can be, which is why the plan weighs that honestly, not just the upside. Moving isn&rsquo;t the only outcome, and where it is the answer, you get the order to do it in rather than finding out the hard way.</p>
+      </details>
+      <details>
+        <summary><span class="q">Won&rsquo;t the exit tax make it pointless?</span> <span class="pm">+</span></summary>
+        <p class="a">That&rsquo;s one of the first things the plan puts a number on: the cost of leaving, the timing, and the tax that can follow you out. You see the real picture, not the brochure version.</p>
+      </details>
+      <details>
+        <summary><span class="q">Is this tax advice?</span> <span class="pm">+</span></summary>
         <p class="a">No. We&rsquo;re advisers and coordinators, not your lawyer or accountant. If you choose to go further, regulated specialists handle the detail.</p>
       </details>
     </div>
