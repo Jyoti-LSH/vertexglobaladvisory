@@ -2,10 +2,11 @@
 <!--
   Vertex Global Advisory — conversation booked · thank-you / confirmation page.
   Light "private-bank" design, matched to the homepage. Calendly sends the visitor here after a
-  booking (via the homepage's event_scheduled listener). This page fires the Meta Pixel PageView
-  only; the "Schedule" conversion fires on the homepage listener (so it is NOT fired here, to avoid
-  double-counting). If Calendly's native redirect with "pass event details" is ever used, the
-  script below personalises the headline + shows the booked date/time from the query params.
+  booking (via the homepage's event_scheduled redirect). This page fires the Meta Pixel PageView
+  and the "Schedule" conversion on load (every visit to this confirmation page counts a Schedule;
+  the authoritative server-side Schedule also goes via Make -> Meta Conversions API). If Calendly's
+  native redirect with "pass event details" is ever used, the script below personalises the headline
+  + shows the booked date/time from the query params.
 -->
 <html lang="en">
 <head>
@@ -26,8 +27,9 @@ t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
 document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '4098876717083982');
 fbq('track', 'PageView');
-/* The "Schedule" conversion fires on the homepage via Calendly's event_scheduled
-   listener, so it is intentionally NOT fired here (prevents double-counting). */
+fbq('track', 'Schedule');
+/* Schedule fires here, on the booking confirmation (thank-you) page. The authoritative
+   server-side Schedule also goes via Make -> Meta Conversions API. */
 </script>
 <noscript><img height="1" width="1" style="display:none"
   src="https://www.facebook.com/tr?id=4098876717083982&ev=PageView&noscript=1"/></noscript>

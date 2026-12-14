@@ -368,8 +368,9 @@ fbq('track', 'PageView');
 <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
 <script>
   // Calendly inline embed: auto-resize to each step (no inner scrollbar, keeps the verify/confirmation
-  // step in view), fire the Meta Pixel "Schedule" conversion on booking, then send the visitor to our
-  // own thank-you page (handled here, not via Calendly's redirect, so there's no interstitial).
+  // step in view) and, on booking, send the visitor to our own thank-you page (handled here, not via
+  // Calendly's redirect, so there's no interstitial). The Pixel "Schedule" conversion fires on the
+  // thank-you page; the server-side Schedule goes via Make -> Meta Conversions API.
   window.addEventListener('message', function(e){
     if(typeof e.data !== 'object' || !e.data || !e.data.event) return;
     if((e.origin||'').indexOf('calendly.com') === -1) return;
@@ -389,7 +390,7 @@ fbq('track', 'PageView');
     }
     if(e.data.event === 'calendly.date_and_time_selected'){ setTimeout(bringIntoView, 80); }
     if(e.data.event === 'calendly.event_scheduled'){
-      if(window.fbq){ fbq('track','Schedule'); }
+      // Schedule conversion fires on the thank-you page (and server-side via Make/CAPI), not here.
       setTimeout(function(){ window.location.href = '/thank-you/'; }, 600);
     }
   });
